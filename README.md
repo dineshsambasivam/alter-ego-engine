@@ -23,16 +23,46 @@ Existing aggregators and AI chatbots either give generic rankings or lack person
 
 ---
 
-## 4. Product Flow: Zero-Friction Onboarding → Auto-Segmentation
-Instead of asking users to manually write persona files, `alter-ego-engine` uses **Progressive Profiling** to build and segment alter egos automatically:
+## Onboarding & Auto-Segmentation Design
 
-1. **Pick Your Worlds (Visual Chips):** Select 2–4 domains to filter (e.g., *Movies & Shows*, *My Profession / Tech*, *Local News & Weather*).
-2. **Rapid "This or That" Calibration:** Quick binary cards and a single *Strict Filter ↔ Broad Explorer* slider to capture tone, pacing, and dealbreakers.
-3. **Optional Signal Linking (with API-Realistic Fallbacks):**
-   - **YouTube:** Official OAuth (`youtube.readonly`) to read subscriptions and liked videos.
-   - **Netflix:** No public watch-history API → frictionless `ViewingHistory.csv` upload or quick region/title picks.
-   - **X (Twitter):** Paid/restricted API tiers → lightweight paste of 3–5 trusted handles.
-4. **Auto-Segmentation:** Clusters the user's answers and linked signals to automatically generate separate **Persona Profiles** and assign matching **Scouts**.
+Most personalization tools fail during onboarding because they ask users to type essays or fill out 15+ fields. `alter-ego-engine` uses **Zero-Typing Progressive Profiling** to build and segment alter egos in **under 45 seconds**.
+
+### 1. The 4-Step User Flow (Anti-Boredom Design)
+
+| Step | Screen Goal | Interaction Type | Time | What It Captures |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Pick Worlds** | Choose which domains to filter | Visual tappable chips (pick 2–4) | ~10s | High-level alter ego buckets (e.g., *Entertainment*, *Career/Tech*, *Weather & Local*, *Finance*) |
+| **2. Taste Calibration** | Learn preferences without essays | 3 rapid **"This or That"** cards per world | ~15s | Pacing, tone, depth, and implicit dealbreakers (e.g., *Slow-burn drama* vs. *High-tension thriller*) |
+| **3. Skepticism Dial** | Control noise-to-signal ratio | Single slider (*Strict Critic ↔ Broad Explorer*) | ~5s | How aggressively `critic.py` rejects borderline items (1–2 picks vs. 5–7 options) |
+| **4. Signal Linking** | Sharpen taste automatically *(Optional)* | 1-click connect or lightweight upload | ~15s | Real historical behavior (YouTube, Netflix CSV, X handles) — skippable so users never bounce |
+
+### 2. Signal Ingestion & Real-World API Fallbacks
+Rather than assuming every platform offers free, open OAuth, `alter-ego-engine` designs around real API constraints:
+
+* **YouTube (Official OAuth):** Uses `youtube.readonly` scope (YouTube Data API v3) to pull subscriptions and liked videos to infer trusted creators and niche topics.
+* **Netflix (No Public API):** Offers a 10-second `ViewingHistory.csv` upload (exported from Netflix Account Settings) or quick region + 3-title anchor picks.
+* **X / Twitter (Restricted Tiers):** Lets users paste 3–5 handles they respect instead of requiring paid timeline/bookmark API access.
+
+### 3. Auto-Segmentation Logic (How Alter Egos Are Built)
+Once onboarding finishes, the **Segmenter** (`v1/onboarding.py`) clusters the user's raw answers and linked signals into independent Alter Egos:
+
+1. **Domain Clustering:** Splits inputs into non-overlapping clusters (so movie taste never bleeds into career/news filtering).
+2. **Rule Synthesis:** An LLM converts each cluster into explicit *Include*, *Exclude (Dealbreakers)*, and *Cross-Check* rules saved as structured Markdown inside `/profiles/`.
+3. **Scout Assignment:** Maps each generated profile to the matching Scout module (e.g., `movie_scout.py`, `tech_scout.py`, `weather_scout.py`).
+4. **Instant Day-1 Value:** Immediately runs one live pass and renders the user's first `daily_brief.md` before they close the onboarding tab.
+
+#### Example Auto-Generated Persona Output (`profiles/auto_movies.json` → `.md`)
+```json
+{
+  "alter_ego_id": "entertainment_critic",
+  "region": "IN",
+  "skepticism_level": "strict",
+  "max_items": 2,
+  "include_signals": ["high-tension thriller", "survival", "grounded sci-fi"],
+  "dealbreakers": ["generic rom-coms", "forced slapstick", "IMDb < 6.5 unless Reddit defends"],
+  "cross_check_sources": ["IMDb", "Letterboxd", "Reddit"],
+  "assigned_scout": "movie_scout.py"
+}
 
 ---
 

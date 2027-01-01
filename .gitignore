@@ -1,0 +1,24 @@
+# Secrets & local environment variables
+.env
+.env.local
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / Editor folders (PyCharm & VS Code)
+.idea/
+.vscode/
+
+# Auto-generated runtime outputs (keep /profiles/ only if you want sample files committed)
+profiles/auto_*.json
+daily_brief.md
+
+# OS junk
+.DS_Store
+Thumbs.db

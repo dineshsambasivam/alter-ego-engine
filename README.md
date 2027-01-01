@@ -23,7 +23,7 @@ Existing aggregators and AI chatbots either give generic rankings or lack person
 
 ---
 
-## Onboarding & Auto-Segmentation Design
+## 4. Onboarding & Auto-Segmentation Design
 
 Most personalization tools fail during onboarding because they ask users to type essays or fill out 15+ fields. `alter-ego-engine` uses **Zero-Typing Progressive Profiling** to build and segment alter egos in **under 45 seconds**.
 

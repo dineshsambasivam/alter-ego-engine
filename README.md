@@ -1,7 +1,7 @@
 # alter-ego-engine
 
 > **A Multi-Me framework for autonomous scouting and taste filtering.**  
-> This repository is a working prototype of a multi-persona proxy engine that replaces manual multi-tab searching with specialized, opinionated daily briefs—built to be deconstructed and rebuilt.
+> *In the AI era, building is cheap and choosing is expensive.* This repository is a working prototype of a multi-persona proxy engine that replaces manual multi-tab searching with specialized, opinionated daily briefs—built to be deconstructed and rebuilt.
 
 ---
 
@@ -27,7 +27,7 @@ Existing aggregators and AI chatbots either give generic rankings or lack person
 
 Most personalization tools fail during onboarding because they ask users to type essays or fill out 15+ fields. `alter-ego-engine` uses **Zero-Typing Progressive Profiling** to build and segment alter egos in **under 45 seconds**.
 
-### 1. The 4-Step User Flow (Anti-Boredom Design)
+### 4.1 The 4-Step User Flow (Anti-Boredom Design)
 
 | Step | Screen Goal | Interaction Type | Time | What It Captures |
 | :--- | :--- | :--- | :--- | :--- |
@@ -36,14 +36,14 @@ Most personalization tools fail during onboarding because they ask users to type
 | **3. Skepticism Dial** | Control noise-to-signal ratio | Single slider (*Strict Critic ↔ Broad Explorer*) | ~5s | How aggressively `critic.py` rejects borderline items (1–2 picks vs. 5–7 options) |
 | **4. Signal Linking** | Sharpen taste automatically *(Optional)* | 1-click connect or lightweight upload | ~15s | Real historical behavior (YouTube, Netflix CSV, X handles) — skippable so users never bounce |
 
-### 2. Signal Ingestion & Real-World API Fallbacks
+### 4.2 Signal Ingestion & Real-World API Fallbacks
 Rather than assuming every platform offers free, open OAuth, `alter-ego-engine` designs around real API constraints:
 
-* **YouTube (Official OAuth):** Uses `youtube.readonly` scope (YouTube Data API v3) to pull subscriptions and liked videos to infer trusted creators and niche topics.
-* **Netflix (No Public API):** Offers a 10-second `ViewingHistory.csv` upload (exported from Netflix Account Settings) or quick region + 3-title anchor picks.
-* **X / Twitter (Restricted Tiers):** Lets users paste 3–5 handles they respect instead of requiring paid timeline/bookmark API access.
+- **YouTube (Official OAuth):** Uses `youtube.readonly` scope (YouTube Data API v3) to pull subscriptions and liked videos to infer trusted creators and niche topics.
+- **Netflix (No Public API):** Offers a 10-second `ViewingHistory.csv` upload (exported from Netflix Account Settings) or quick region + 3-title anchor picks.
+- **X / Twitter (Restricted Tiers):** Lets users paste 3–5 handles they respect instead of requiring paid timeline/bookmark API access.
 
-### 3. Auto-Segmentation Logic (How Alter Egos Are Built)
+### 4.3 Auto-Segmentation Logic (How Alter Egos Are Built)
 Once onboarding finishes, the **Segmenter** (`v1/onboarding.py`) clusters the user's raw answers and linked signals into independent Alter Egos:
 
 1. **Domain Clustering:** Splits inputs into non-overlapping clusters (so movie taste never bleeds into career/news filtering).
@@ -63,6 +63,7 @@ Once onboarding finishes, the **Segmenter** (`v1/onboarding.py`) clusters the us
   "cross_check_sources": ["IMDb", "Letterboxd", "Reddit"],
   "assigned_scout": "movie_scout.py"
 }
+```
 
 ---
 
@@ -91,3 +92,4 @@ alter-ego-engine/
 │   ├── critic.py                 # Applies persona rules to reject noise
 │   └── run_brief.py              # Orchestrates scouts -> critic -> daily_brief.md
 └── v2/                           # Rebuild phase (after 1 week of deconstruction)
+```

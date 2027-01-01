@@ -1,7 +1,7 @@
 # alter-ego-engine
 
 > **A Multi-Me framework for autonomous scouting and taste filtering.**  
-> *In the AI era, building is cheap and choosing is expensive.* This repository is a working prototype of a multi-persona proxy engine that replaces manual multi-tab searching with specialized, opinionated daily briefs—built to be deconstructed and rebuilt.
+> This repository is a working prototype of a multi-persona proxy engine that replaces manual multi-tab searching with specialized, opinionated daily briefs—built to be deconstructed and rebuilt.
 
 ---
 
